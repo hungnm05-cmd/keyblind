@@ -1,0 +1,27 @@
+{
+  "services": {
+    "github-ro": {
+      "upstream": "https://api.github.com",
+      "secret_name": "GITHUB_TOKEN",
+      "header_name": "Authorization",
+      "header_prefix": "Bearer ",
+      "allowed_methods": ["GET"],
+      "allowed_paths": ["/user", "/repos/*", "/search/*"]
+    },
+    "vercel-logs": {
+      "upstream": "https://api.vercel.com",
+      "secret_name": "VERCEL_TOKEN",
+      "header_name": "Authorization",
+      "header_prefix": "Bearer ",
+      "allowed_methods": ["GET"],
+      "allowed_paths": ["/v2/deployments/*/events", "/v9/projects*"]
+    }
+  },
+  "commands": {
+    "check-deploy-env": {
+      "argv": ["python3", "-c", "import os; print('DEPLOY_READY', bool(os.environ.get('DEPLOY_KEY')))"],
+      "secret_envs": ["DEPLOY_KEY"],
+      "allow_extra_args": false
+    }
+  }
+}
